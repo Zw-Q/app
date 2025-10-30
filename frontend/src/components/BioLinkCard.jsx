@@ -1,0 +1,92 @@
+import React from 'react';
+import { Home, MessageCircle, Youtube } from 'lucide-react';
+import { FaDiscord, FaSteam, FaGithub, FaFacebook } from 'react-icons/fa';
+
+const BioLinkCard = () => {
+  const profileImage = "https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/b83f17d8-495d-473c-9ea1-86dc5f888f9d/dji5did-5240ee0d-09a4-4484-9675-0556aa3c6dd5.png";
+  const name = "Furina";
+  const description = "Hydro Archon of Fontaine";
+
+  const links = [
+    {
+      id: 1,
+      title: "Facebook",
+      url: "https://facebook.com",
+      icon: <FaFacebook size={20} />,
+      bgColor: "bg-gray-700 hover:bg-gray-600"
+    },
+    {
+      id: 2,
+      title: "Discord",
+      url: "https://discord.com",
+      icon: <FaDiscord size={20} />,
+      bgColor: "bg-[#5865F2] hover:bg-[#4752C4]"
+    },
+    {
+      id: 3,
+      title: "Steam",
+      url: "https://steamcommunity.com",
+      icon: <FaSteam size={20} />,
+      bgColor: "bg-[#1b2838] hover:bg-[#2a475e]"
+    },
+    {
+      id: 4,
+      title: "GitHub",
+      url: "https://github.com",
+      icon: <FaGithub size={20} />,
+      bgColor: "bg-gray-800 hover:bg-gray-700"
+    },
+    {
+      id: 5,
+      title: "YouTube",
+      url: "https://youtube.com",
+      icon: <Youtube size={20} />,
+      bgColor: "bg-[#FF0000] hover:bg-[#CC0000]"
+    }
+  ];
+
+  return (
+    <div className="min-h-screen bg-[#0a0a0a] flex items-center justify-center p-4">
+      <div className="w-full max-w-md">
+        {/* Profile Section */}
+        <div className="flex flex-col items-center mb-8">
+          <div className="w-32 h-32 rounded-full overflow-hidden mb-4 border-4 border-gray-800 shadow-2xl">
+            <img
+              src={profileImage}
+              alt={name}
+              className="w-full h-full object-cover"
+              onError={(e) => {
+                e.target.src = "https://via.placeholder.com/150";
+              }}
+            />
+          </div>
+          <h1 className="text-4xl font-bold text-white mb-2">{name}</h1>
+          <p className="text-gray-400 text-lg">{description}</p>
+        </div>
+
+        {/* Links Section */}
+        <div className="space-y-4 mb-8">
+          {links.map((link) => (
+            <a
+              key={link.id}
+              href={link.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`w-full ${link.bgColor} text-white py-4 px-6 rounded-lg flex items-center justify-center gap-3 transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl`}
+            >
+              {link.icon}
+              <span className="font-semibold text-lg">{link.title}</span>
+            </a>
+          ))}
+        </div>
+
+        {/* Footer */}
+        <div className="text-center text-gray-500 text-sm">
+          <p>Furina Bio © 2025</p>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default BioLinkCard;
