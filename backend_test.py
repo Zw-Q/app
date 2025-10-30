@@ -265,33 +265,46 @@ class FurinaBioAPITester:
     def test_error_handling(self):
         """Test error handling for invalid link IDs"""
         try:
-            # Test invalid link ID format
+            # Test invalid link ID format (Note: No GET endpoint for individual links exists)
             invalid_ids = ["invalid_id", "123", ""]
             
             for invalid_id in invalid_ids:
-                # Test GET with invalid ID
-                response = self.session.get(f"{BACKEND_URL}/links/{invalid_id}")
-                if response.status_code not in [400, 404]:
-                    self.log_test("Error Handling", False, f"Invalid ID '{invalid_id}' should return 400/404, got {response.status_code}")
-                    return False
-                
                 # Test PUT with invalid ID
                 response = self.session.put(
                     f"{BACKEND_URL}/links/{invalid_id}",
                     json={"title": "Test"},
                     headers={"Content-Type": "application/json"}
                 )
-                if response.status_code not in [400, 404]:
-                    self.log_test("Error Handling", False, f"Invalid ID '{invalid_id}' PUT should return 400/404, got {response.status_code}")
+                if response.status_code != 400:
+                    self.log_test("Error Handling", False, f"Invalid ID '{invalid_id}' PUT should return 400, got {response.status_code}")
                     return False
                 
                 # Test DELETE with invalid ID
                 response = self.session.delete(f"{BACKEND_URL}/links/{invalid_id}")
-                if response.status_code not in [400, 404]:
-                    self.log_test("Error Handling", False, f"Invalid ID '{invalid_id}' DELETE should return 400/404, got {response.status_code}")
+                if response.status_code != 400:
+                    self.log_test("Error Handling", False, f"Invalid ID '{invalid_id}' DELETE should return 400, got {response.status_code}")
                     return False
             
-            self.log_test("Error Handling", True, "Proper error handling for invalid link IDs")
+            # Test with non-existent but valid ObjectId format
+            valid_but_nonexistent_id = "507f1f77bcf86cd799439011"
+            
+            # Test PUT with non-existent ID
+            response = self.session.put(
+                f"{BACKEND_URL}/links/{valid_but_nonexistent_id}",
+                json={"title": "Test"},
+                headers={"Content-Type": "application/json"}
+            )
+            if response.status_code != 404:
+                self.log_test("Error Handling", False, f"Non-existent ID PUT should return 404, got {response.status_code}")
+                return False
+            
+            # Test DELETE with non-existent ID
+            response = self.session.delete(f"{BACKEND_URL}/links/{valid_but_nonexistent_id}")
+            if response.status_code != 404:
+                self.log_test("Error Handling", False, f"Non-existent ID DELETE should return 404, got {response.status_code}")
+                return False
+            
+            self.log_test("Error Handling", True, "Proper error handling for invalid and non-existent link IDs")
             return True
             
         except Exception as e:
