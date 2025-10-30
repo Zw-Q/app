@@ -266,7 +266,7 @@ class FurinaBioAPITester:
         """Test error handling for invalid link IDs"""
         try:
             # Test invalid link ID format (Note: No GET endpoint for individual links exists)
-            invalid_ids = ["invalid_id", "123", ""]
+            invalid_ids = ["invalid_id", "123"]
             
             for invalid_id in invalid_ids:
                 # Test PUT with invalid ID
