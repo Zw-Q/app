@@ -1,8 +1,9 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Home, MessageCircle, Youtube } from 'lucide-react';
 import { FaDiscord, FaSteam, FaGithub, FaFacebook } from 'react-icons/fa';
 
 const BioLinkCard = () => {
+  const [imageLoaded, setImageLoaded] = useState(false);
   const profileImage = "https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/b83f17d8-495d-473c-9ea1-86dc5f888f9d/dji5did-5240ee0d-09a4-4484-9675-0556aa3c6dd5.png";
   const name = "Furina";
   const description = "Hydro Archon of Fontaine";
@@ -50,13 +51,20 @@ const BioLinkCard = () => {
       <div className="w-full max-w-md">
         {/* Profile Section */}
         <div className="flex flex-col items-center mb-8">
-          <div className="w-32 h-32 rounded-full overflow-hidden mb-4 border-4 border-gray-800 shadow-2xl">
+          <div className="w-32 h-32 rounded-full overflow-hidden mb-4 border-4 border-gray-800 shadow-2xl bg-gray-900">
+            {!imageLoaded && (
+              <div className="w-full h-full flex items-center justify-center">
+                <div className="w-12 h-12 border-4 border-blue-500 border-t-transparent rounded-full animate-spin"></div>
+              </div>
+            )}
             <img
               src={profileImage}
               alt={name}
-              className="w-full h-full object-cover"
+              className={`w-full h-full object-cover ${imageLoaded ? 'block' : 'hidden'}`}
+              onLoad={() => setImageLoaded(true)}
               onError={(e) => {
-                e.target.src = "https://via.placeholder.com/150";
+                e.target.src = "https://via.placeholder.com/150/1a1a1a/ffffff?text=F";
+                setImageLoaded(true);
               }}
             />
           </div>
