@@ -213,7 +213,7 @@ async def update_link(link_id: str, link_data: SocialLinkUpdate):
 async def delete_link(link_id: str):
     try:
         obj_id = ObjectId(link_id)
-    except:
+    except Exception:
         raise HTTPException(status_code=400, detail="Invalid link ID")
     
     result = await db.social_links.delete_one({"_id": obj_id})
